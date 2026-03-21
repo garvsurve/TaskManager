@@ -9,16 +9,14 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
+
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http.
+                csrf(Customizer -> Customizer.disable())
+                .authorizeHttpRequests((request ->request.anyRequest().authenticated()))
+                .formLogin(Customizer -> org.springframework.security.config.Customizer.withDefaults());
 
-        http
-                .csrf(csrf -> csrf.disable())
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/**").permitAll()
-                );
-
-        return http.build();
+                return http.build();
     }
-
 }
